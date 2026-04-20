@@ -1,0 +1,9 @@
+Method,URL,Who can use
+POST,/api/auth/register,Anyone
+POST,/api/auth/login,Anyone
+GET,/api/workshops,Anyone
+GET,/api/workshops/:id,Anyone
+POST,/api/workshops,Admin only
+PUT,/api/workshops/:id,Admin only
+DELETE,/api/workshops/:id,Admin only
+POST,/api/workshops/:id/register,Logged in users

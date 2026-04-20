@@ -1,0 +1,4 @@
+node_modules
+.env
+MONGO_URI =mongodb+srv://adhilcs25_db_user:9b6OeGzYCZvAm1ma@cluster0.gzelh9p.mongodb.net/workshopdb?appName=Cluster0
+JWT_SECRET=mysecretkey123
