@@ -3,6 +3,7 @@ const router = express.Router();
 const {
   getWorkshops,
   getWorkshopById,
+  getMyRegisteredWorkshops,
   createWorkshop,
   updateWorkshop,
   deleteWorkshop,
@@ -12,6 +13,7 @@ const { protect, adminOnly } = require('../middleware/authMiddleware');
 
 // Public routes
 router.get('/', getWorkshops);
+router.get('/me/registered', protect, getMyRegisteredWorkshops);
 router.get('/:id', getWorkshopById);
 
 // Admin only routes

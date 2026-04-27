@@ -1,6 +1,23 @@
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
+const { users } = require('../data/fallbackStore');
+
+const isDbConnected = () => mongoose.connection.readyState === 1;
+
+const signToken = (user) => jwt.sign(
+  { id: user._id || user.id, isAdmin: user.isAdmin },
+  process.env.JWT_SECRET,
+  { expiresIn: '7d' }
+);
+
+const serializeUser = (user) => ({
+  id: user._id || user.id,
+  name: user.name,
+  email: user.email,
+  isAdmin: user.isAdmin
+});
 
 // REGISTER
 const registerUser = async (req, res) => {
@@ -8,7 +25,10 @@ const registerUser = async (req, res) => {
     const { name, email, password } = req.body;
 
     // Check if user already exists
-    const existingUser = await User.findOne({ email });
+    const existingUser = isDbConnected()
+      ? await User.findOne({ email })
+      : users.find((user) => user.email === email);
+
     if (existingUser) {
       return res.status(400).json({ message: 'Email already registered' });
     }
@@ -18,28 +38,31 @@ const registerUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     // Create new user
-    const user = await User.create({
-      name,
-      email,
-      password: hashedPassword
-    });
+    const user = isDbConnected()
+      ? await User.create({
+          name,
+          email,
+          password: hashedPassword
+        })
+      : {
+          id: `user-${Date.now()}`,
+          name,
+          email,
+          password: hashedPassword,
+          isAdmin: false
+        };
+
+    if (!isDbConnected()) {
+      users.push(user);
+    }
 
     // Create token
-    const token = jwt.sign(
-      { id: user._id, isAdmin: user.isAdmin },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
-    );
+    const token = signToken(user);
 
     res.status(201).json({
       message: 'User registered successfully',
       token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        isAdmin: user.isAdmin
-      }
+      user: serializeUser(user)
     });
 
   } catch (error) {
@@ -53,7 +76,10 @@ const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     // Check if user exists
-    const user = await User.findOne({ email });
+    const user = isDbConnected()
+      ? await User.findOne({ email })
+      : users.find((existingUser) => existingUser.email === email);
+
     if (!user) {
       return res.status(400).json({ message: 'Invalid email or password' });
     }
@@ -65,21 +91,12 @@ const loginUser = async (req, res) => {
     }
 
     // Create token
-    const token = jwt.sign(
-      { id: user._id, isAdmin: user.isAdmin },
-      process.env.JWT_SECRET,
-      { expiresIn: '7d' }
-    );
+    const token = signToken(user);
 
     res.status(200).json({
       message: 'Login successful',
       token,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        isAdmin: user.isAdmin
-      }
+      user: serializeUser(user)
     });
 
   } catch (error) {

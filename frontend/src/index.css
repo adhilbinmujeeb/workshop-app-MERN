@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-color: #2c2929;
+  color: #ffffff;/* light gray like Bootstrap */
+}
+
+/* Remove default link underline */
+a {
+  text-decoration: none;
+}
+
+/* Smooth hover transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Optional: improve card hover */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Center content utility (optional) */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.app-bg {
+  min-height: 100vh;
+
+  /* background-image: url("./Assets/Bg.jpg"); */
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Full height layout (optional) */
+.min-vh-100 {
+  min-height: 100vh;
+}
