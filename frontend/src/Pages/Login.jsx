@@ -14,16 +14,17 @@ export default function Login() {
   // ✅ Validation function
   const validate = () => {
     let newErrors = {};
+    const normalizedEmail = email.trim();
 
-    if (!email) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Invalid email format";
+    if (!normalizedEmail) {
+      newErrors.email = "Email or username is required";
+    } else if (normalizedEmail !== "admin" && !/\S+@\S+\.\S+/.test(normalizedEmail)) {
+      newErrors.email = "Enter a valid email or admin username";
     }
 
     if (!password) {
       newErrors.password = "Password is required";
-    } else if (password.length < 6) {
+    } else if (normalizedEmail !== "admin" && password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
     }
 
@@ -43,8 +44,8 @@ export default function Login() {
     }
 
     try {
-      await login({ email, password });
-      navigate("/");
+      const loggedInUser = await login({ email: email.trim(), password });
+      navigate(loggedInUser.isAdmin ? "/admin" : "/");
     } catch (error) {
       setLoginError(error.message);
     }
@@ -64,7 +65,7 @@ export default function Login() {
 
           {/* Email */}
           <div className="mb-3">
-            <label className="form-label">Email</label>
+            <label className="form-label">Email or Username</label>
             <input
               type="text"
               className={`form-control ${errors.email ? "is-invalid" : ""}`}
@@ -73,7 +74,7 @@ export default function Login() {
                 setEmail(e.target.value);
                 setErrors({ ...errors, email: "" });
               }}
-              placeholder="Enter email"
+              placeholder="Enter email or username"
             />
             {errors.email && (
               <div className="invalid-feedback">{errors.email}</div>

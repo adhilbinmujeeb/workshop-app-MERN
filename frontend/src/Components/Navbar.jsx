@@ -3,7 +3,7 @@ import { useAuth } from "../contexts/AuthContext";
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const { isLoggedIn, logout } = useAuth();
+  const { user, isLoggedIn, logout } = useAuth();
 
   const handleLogout = () => {
     logout();
@@ -21,9 +21,16 @@ export default function Navbar() {
             <Link className="nav-link text-white" to="/">Home</Link>
 
             {isLoggedIn && (
-              <Link className="nav-link text-white" to="/dashboard">
-                Dashboard
-              </Link>
+              <>
+                <Link className="nav-link text-white" to="/dashboard">
+                  Dashboard
+                </Link>
+                {user?.isAdmin && (
+                  <Link className="nav-link text-white" to="/admin">
+                    Admin
+                  </Link>
+                )}
+              </>
             )}
 
             {!isLoggedIn ? (

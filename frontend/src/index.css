@@ -43,3 +43,46 @@ a {
 .min-vh-100 {
   min-height: 100vh;
 }
+
+.admin-panel-card {
+  background: #111820;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.admin-panel-card .form-control {
+  background: #ffffff;
+  border: 1px solid #ced4da;
+  color: #212529;
+}
+
+.admin-stat {
+  align-items: center;
+  background: #111820;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 120px;
+  padding: 14px 18px;
+}
+
+.admin-stat span {
+  color: #20c997;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.admin-stat small {
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 6px;
+}
+
+.admin-table {
+  margin-bottom: 0;
+}

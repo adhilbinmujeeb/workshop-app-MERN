@@ -47,6 +47,23 @@ export const getAllWorkshops = () => request("/workshops");
 
 export const getWorkshopById = (id) => request(`/workshops/${id}`);
 
+export const createWorkshop = (workshopData) =>
+  request("/workshops", {
+    method: "POST",
+    body: JSON.stringify(workshopData),
+  });
+
+export const updateWorkshop = (id, workshopData) =>
+  request(`/workshops/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(workshopData),
+  });
+
+export const deleteWorkshop = (id) =>
+  request(`/workshops/${id}`, {
+    method: "DELETE",
+  });
+
 export const registerForWorkshop = (id) =>
   request(`/workshops/${id}/register`, {
     method: "POST",
